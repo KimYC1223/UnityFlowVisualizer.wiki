@@ -149,7 +149,7 @@ public class SimplePathTest : MonoBehaviour
 <br><br>
 
 
-# 🌊 Simple Path Visualizer
+# 🌊 심플 패스 생성기
 
 > [Unity Flow Visualizer](https://github.com/KimYC1223/UnityFlowVisualizer)의 간단한 버전
 >
@@ -157,18 +157,18 @@ public class SimplePathTest : MonoBehaviour
 
 ---
 
-## 1 . Overview
+## 1 . 개요
 
 - 두 좌표(Vector3또는 Transform)을 입력받아 최단거리 직선 Path만을 표현
 - Path를 지나가는 유량을 표시 할 수 있는 Visualize
 
 ---
 
-## 2. How to use
+## 2. 어떻게 사용하는가?
 
 Unity Scene에서, ```Assets\UnityFlowVisualizer\Prefabs\SimplePath\SimplePathGenerator```프리팹을 인스턴스화 해야함 (Scene에 하나만 있으면 됨)
 
-### 2-1. Set namespace
+### 2-1. 네임 스페이스 사용하기
 
 Simple Path Visualizer를 사용하기 위해서, 스크립트에서 ```UnityFlowVisualizer``` 네임스페이스를 사용해야함
 
@@ -176,7 +176,7 @@ Simple Path Visualizer를 사용하기 위해서, 스크립트에서 ```UnityFlo
 using UnityFlowVisualizer;
 ```
 
-### 2-2. Get ```SimplePathGenerator``` instance
+### 2-2. ```SimplePathGenerator``` 인스턴스 가져오기
 
 Simple Path Visualizer를 사용하기 위해서, ```SimplePathGenerator``` 인스턴스를 가져와야함
 
@@ -186,7 +186,7 @@ SimplePathGenerator simplePath = SimplePathGenerator.Instance;
 
 이때, 2를 진행하지 않았으면, ```SimplePathGenerator.Instance```는 ```null```임
 
-### 2-3. Make simple path
+### 2-3. 패스 만들기
 
 ```SimplePathGenerator```의 ```public GameObject InstantiatePath(...)``` 함수를 통해 두 점을 잇는 Path를 만들 수 있음
 
@@ -207,7 +207,7 @@ SimplePathGenerator simplePath = SimplePathGenerator.Instance;
 | Color | Path의 색상. Alpha값을 넣을 수 있음 |
 | Thickness | Path의 두께. 기본값 1 |
 
-### 2-4. Flow visualize
+### 2-4. 유량 시각화
 
 ```SimplePathGenerator```의 ```public GameObject Shooting(...)``` 함수를 통해 Path를 흐르는 유량을 시각화 할 수 있다.
 
@@ -236,11 +236,11 @@ public enum SHOT_TYPE {
     ELEC_RED, ELEC_GREEN, ELEC_BLUE
 }
 ```
-### 2-5. Delete path
+### 2-5. 패스 삭제
  
 ```SimplePathGenerator```의 ```public void DeletePath(SimplePath path)``` 함수를 통해 생성된 Path를 제거 할 수 있다.
 
-### 2-6. Clear path
+### 2-6. 패스 전체 삭제
 
 ```SimplePathGenerator```의 ```public void ClearPath()``` 함수를 통해 생성된 모든 Path를 제거 할 수 있다.
 
@@ -248,7 +248,7 @@ Path를 다시 그리고 싶을 때 사용하면 좋다.
 
 ---
 
-# Example 
+# 사용 예제
 
 다음은 ```Assets\UnityFlowVisualizer\Demo```에 있는 ```SimplePathDemo.unity``` 데모이다.
 
