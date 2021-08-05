@@ -1,0 +1,142 @@
+# 🌊 Simple Path Visualizer
+
+> [Unity Flow Visualizer](https://github.com/KimYC1223/UnityFlowVisualizer)의 간단한 버전
+>
+> 추후 더 업데이트 예정
+
+---
+
+## 1 . Overview
+
+- 두 좌표(Vector3또는 Transform)을 입력받아 최단거리 직선 Path를 표현
+- Path를 지나가는 유량을 표시 할 수 있는 Visualize
+
+---
+
+## 2. How to use
+
+Unity Scene에서, ```Assets\UnityFlowVisualizer\Prefabs\SimplePath\SimplePathGenerator```프리팹을 인스턴스화 해야함 (Scene에 하나만 있으면 됨)
+
+### 2-1. Set namespace
+
+Simple Path Visualizer를 사용하기 위해서, 스크립트에서 ```UnityFlowVisualizer``` 네임스페이스를 사용해야함
+
+```C#
+using UnityFlowVisualizer;
+```
+
+### 2-2. Get ```SimplePathGenerator``` instance
+
+Simple Path Visualizer를 사용하기 위해서, ```SimplePathGenerator``` 인스턴스를 가져와야함
+
+```C#
+SimplePathGenerator simplePath = SimplePathGenerator.Instance;
+```
+
+이때, 2-1을 진행하지 않았으면, ```SimplePathGenerator.Instance```는 ```null```임
+
+### 2-3. Make simple path
+
+```SimplePathGenerator```의 ```public GameObject InstantiatePath(...)``` 함수를 통해 두 점을 잇는 Path를 만들 수 있음
+
+```public GameObject InstantiatePath(...)```는 다음 4가지로 오버로딩되어 있다.
+
+- public GameObject **InstantiatePath**(Transform Start, Transform End, Color PathColor, float Thickness = 1f);
+- public GameObject **InstantiatePath**(Vector3 Start, Vector3 End, Color PathColor, float Thickness = 1f);
+- public GameObject **InstantiatePath**(Transform Parent, Transform Start, Transform End, Color PathColor, float Thickness = 1f);
+- public GameObject **InstantiatePath**(Transform Parent, Vector3 Start, Vector3 End, Color PathColor, float Thickness = 1f);
+
+파라미터에 대한 설명은 아래와 같다.
+
+| 파라미터 | 설명 |
+|:---:|:---|
+| Start | Path의 시작 지점 (Vector3인 경우, 시작 지점의 **World좌표**여야 함) |
+| End | Path의 끝 지점 (Vector3인 경우, 시작 지점의 **World좌표**여야 함) |
+| Parent | 해당 오브젝트의 자식으로 Path를 설정할 수 있음 |
+| Color | Path의 색상. Alpha값을 넣을 수 있음 |
+| Thickness | Path의 두께. 기본값 1 |
+
+### 2-4. Flow visualize
+
+```SimplePathGenerator```의 ```public GameObject Shooting(...)``` 함수를 통해 Path를 흐르는 유량을 시각화 할 수 있다.
+
+```public GameObject Shooting(...)```는 다음 3가지로 오버로딩되어 있다.
+
+- public GameObject **Shooting**(SimplePath path, SHOT_TYPE type = SHOT_TYPE.FLOW_BLUE, float speed = 0.2f);
+- public GameObject **Shooting**(Transform start, Transform end, SHOT_TYPE type = SHOT_TYPE.FLOW_BLUE, float speed =0.2f);
+- public GameObject **Shooting**(Vector3 start, Vector3 end, SHOT_TYPE type = SHOT_TYPE.FLOW_BLUE, float speed = 0.2f);
+
+파라미터에 대한 설명은 아래와 같다.
+
+| 파라미터 | 설명 |
+|:---:|:---|
+| Start | Path의 시작 지점 (Vector3인 경우, 시작 지점의 **World좌표**여야 함) |
+| End | Path의 끝 지점 (Vector3인 경우, 시작 지점의 **World좌표**여야 함) |
+| path | 표현하고자 하는 Path. |
+| type | 유량 Particle의 종류. 기본값 FLOW_BLUE |
+| speed | 유량의 속도. 기본값 0.2 |
+
+여기서 ```SHOT_TYPE```은 ```SimplePathGenerator```에 선언된 enum으로 다음과 같다.
+
+```C#
+public enum SHOT_TYPE {
+    FLOW_RED, FLOW_GREEN, FLOW_BLUE,
+    GAS_RED,  GAS_GREEN,  GAS_BLUE,
+    ELEC_RED, ELEC_GREEN, ELEC_BLUE
+}
+```
+### 2-5. Delete path
+ 
+```SimplePathGenerator```의 ```public void DeletePath(SimplePath path)``` 함수를 통해 생성된 Path를 제거 할 수 있다.
+
+### 2-6. Clear path
+
+```SimplePathGenerator```의 ```public void ClearPath()``` 함수를 통해 생성된 모든 Path를 제거 할 수 있다.
+
+Path를 다시 그리고 싶을 때 사용하면 좋다.
+
+---
+
+# Example 
+
+다음은 ```Assets\UnityFlowVisualizer\Demo```에 있는 ```SimplePathDemo.unity``` 데모이다.
+
+![](https://github.com/KimYC1223/UnityFlowVisualizer/blob/main/DocImg/ezgif-3-ddb4c43589fe.gif?raw=true)
+
+아래와 같은 테스트 코드를 사용하였다.
+
+```C#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityFlowVisualizer;    // UnityFlowVisualizer 네임 스페이스 사용
+
+public class SimplePathTest : MonoBehaviour
+{
+    public Transform StartTr;
+    public Transform EndTr;
+    public Color PathColor;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        // Path 그리기
+        SimplePathGenerator.Instance.InstantiatePath(StartTr, EndTr, PathColor, 1f);
+
+        // Flow 시각화
+        StartCoroutine(Shooting());
+    }
+
+    // Update is called once per frame
+    IEnumerator Shooting()
+    {
+        while(true) {
+            // 0.7초마다 FLOW_BLUE를 속도 0.2로 발사
+            SimplePathGenerator.Instance.Shooting(StartTr, EndTr);
+            yield return new WaitForSeconds(0.35f);
+        }
+    }
+}
+
+```
+
