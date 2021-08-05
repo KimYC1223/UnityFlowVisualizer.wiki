@@ -4,7 +4,7 @@
 >
 > To be updated later
 >
-> 한국어 설명은 아래에 있습니다.
+> [한국어 설명](https://github.com/KimYC1223/UnityFlowVisualizer/wiki/%5BManual%5D-Simple-Path-Generator#-simple-path-visualizer-1)은 아래에 있습니다.
 
 ---
 
