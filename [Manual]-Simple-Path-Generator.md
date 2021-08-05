@@ -149,7 +149,7 @@ public class SimplePathTest : MonoBehaviour
 <br><br>
 
 
-# 🌊 심플 패스 생성기
+# 🌊 심플 패스 생성기 (🇰🇷 Ver)
 
 > [Unity Flow Visualizer](https://github.com/KimYC1223/UnityFlowVisualizer)의 간단한 버전
 >
