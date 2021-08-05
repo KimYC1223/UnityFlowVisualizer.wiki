@@ -8,7 +8,7 @@
 
 ## 1 . Overview
 
-- 두 좌표(Vector3또는 Transform)을 입력받아 최단거리 직선 Path를 표현
+- 두 좌표(Vector3또는 Transform)을 입력받아 최단거리 직선 Path만을 표현
 - Path를 지나가는 유량을 표시 할 수 있는 Visualize
 
 ---
@@ -33,7 +33,7 @@ Simple Path Visualizer를 사용하기 위해서, ```SimplePathGenerator``` 인�
 SimplePathGenerator simplePath = SimplePathGenerator.Instance;
 ```
 
-이때, 2-1을 진행하지 않았으면, ```SimplePathGenerator.Instance```는 ```null```임
+이때, 2를 진행하지 않았으면, ```SimplePathGenerator.Instance```는 ```null```임
 
 ### 2-3. Make simple path
 
